@@ -1,6 +1,7 @@
 package org.example;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args){
@@ -21,9 +22,11 @@ public class Main {
         //
 
         List<String> list = new ArrayList<>();
-        list.add("Oi");
-        list.add("Guilherme");
-        list.add("Santos");
+        list.add("Eva dos Santos");
+        list.add("Guilherme Mendonça");
+        list.add("Guilherme dos Santos");
+        list.add("Isabelle dos Santos");
+        list.add("Mariah dos Santos");
 
         System.out.println("List: " + list);
 
@@ -53,6 +56,23 @@ public class Main {
         System.out.println("Queue: " + queue);
 
         LinkedList<String> linked = new LinkedList<>();
+
+
+        // Stream API
+        // realizar operações funcionais nas nossas collections (estruturas de dados)
+        // filter, map, reduce, agragações
+        // filter - filtra os elementos de uma coleção
+        // map - transforma os elementos de uma coleção
+        // reduce - reduz os elementos de uma coleção a um único elemento
+        // agragações - soma, média, contagem e etc..
+
+        Set<String> santos = list
+                .stream()
+                .filter(nome -> nome.startsWith("Guilherme"))
+                .map(String::toUpperCase)
+                .map(nome -> nome.replaceAll("", ""))
+                .collect(Collectors.toSet());
+        System.out.println("Dos Santos: " + santos);
 
     }
 }
